@@ -2,6 +2,7 @@
 # @desc    AQI for a Chinese city from the Tianapi air quality API
 # @author  Golevka2001
 # @version 1.0
+# @icons   47651, 47652, 47653, 47654, 47655, 47656, 47657
 # @config  api_key  text    "API Key"  help="tianapi.com console"
 # @config  area     text    "City"     default="北京"  help="Chinese city name"
 # @config  every    number  "Refresh"  default=60  min=1  unit=min

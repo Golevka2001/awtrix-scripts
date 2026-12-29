@@ -4,8 +4,8 @@
 # @version 1.5
 # @config  server         text    "Server URL"  help="Worker endpoint URL"
 # @config  user           text    "Username"  help="GitHub username"
-# @config  client_id      text    "(optional) CF Access Client ID"
-# @config  client_secret  text    "(optional) CF Access Client Secret"
+# @config  client_id      text    "(Optional) CF Access Client ID"
+# @config  client_secret  text    "(Optional) CF Access Client Secret"
 # @config  rainbow        bool    "Rainbow Months"  default=1
 # @config  split          bool    "Split by Month"  default=0
 # @config  avatar         bool    "Show Avatar"  default=0

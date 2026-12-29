@@ -143,7 +143,7 @@ Heads-up: the Tianapi AQI interface covers **mainland China only**.
 | City    | Chinese city name, e.g. 南京, 上海 (default 北京) |
 | Refresh | Refresh interval in minutes (min 1)               |
 
-The six band icons are fixed IDs (47651–47657), not configurable, and must be installed on your device.
+The band icons are fixed IDs (47651–47656, with 47657 as the waiting placeholder), not configurable. They are listed in the `@icons` line, so installing the app from the AWTRIX Hub brings them along; on a hand-installed copy, use the editor's install-icons button or install them on your device.
 
 ### Gas Price (CN) — `gas-price-cn.ax`
 
