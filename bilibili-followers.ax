@@ -103,7 +103,8 @@ class BilibiliFollowers
     if self.avatar != "" && self.worker != ""
       shared.set("f", 1)
       http.get(self.worker, / b2, st2 -> self.on_icon(b2, st2),
-               {'headers': {'X-Url': self.avatar,
+               {'timeout': 15,
+                'headers': {'X-Url': self.avatar,
                             'CF-Access-Client-Id': self.client_id,
                             'CF-Access-Client-Secret': self.client_secret,
                             'User-Agent': "awtrix-bilibili-followers"}})
@@ -114,7 +115,9 @@ class BilibiliFollowers
   end
 
   # Second leg of the avatar fetch: the worker turned the avatar into an 8x8
-  # base64 JPEG.  On any failure fall back to the default icon id.
+  # base64 JPEG.  On any failure keep the last good icon (init already set
+  # self.ic = self.def_ic) and retry with the failure backoff, not the full
+  # refresh interval.
   def on_icon(body, status)
     shared.set("f", 0)
     if status == 200 && body != nil
@@ -125,8 +128,7 @@ class BilibiliFollowers
         return
       end
     end
-    self.ic = self.def_ic
-    self.ok()
+    self.failed()
   end
 
   def loop()
